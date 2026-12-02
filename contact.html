@@ -1,0 +1,13 @@
+<form id='f'>
+  <input name='name' placeholder='Your name' required>
+  <input name='email' type='email' placeholder='Email' required>
+  <select name='language'><option>English</option><option>French</option><option>Portuguese</option></select>
+  <button>Send</button>
+</form>
+<script>
+document.getElementById('f').addEventListener('submit', function(e){
+  e.preventDefault();
+  fetch('https://script.google.com/macros/s/AKfycbzS7AEiSu9Uq0eSO_XHrlgz-m666S3gxZyGZD66Ut5GyRCgBEUZWHZMlGqSyoiv5gHI8w/exec', {method:'POST', mode:'no-cors', body:new URLSearchParams(new FormData(e.target))})
+    .then(function(){ alert('Thanks! We will be in touch.'); e.target.reset(); });
+});
+</script>
